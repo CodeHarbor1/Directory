@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>CodeHarbor1 | Directory</title>
 
     <style>
@@ -51,6 +50,14 @@
             padding: 20px 15px 0;
         }
 
+        .directory-image .qr-toggle {
+            margin-top: 0;
+        }
+
+        .directory-image .qr-container {
+            margin-top: 15px;
+        }
+
         .directory-image img {
             width: 150px;
             height: auto;
@@ -63,6 +70,72 @@
             margin: 35px auto;
             padding: 12px 20px;
             flex: 1;
+        }
+
+        /* Search */
+
+        .search-container {
+            margin: 0 0 22px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #f8f8f8;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #555;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+        }
+
+        .search-icon {
+            font-size: 19px;
+            color: #777;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            padding: 15px 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #171717;
+            font-size: 15px;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .clear-search {
+            display: none;
+            border: none;
+            background: none;
+            color: #777;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .clear-search:hover {
+            color: #111;
+        }
+
+        .search-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 3px 0;
+            color: #888;
+            font-size: 12px;
         }
 
         .links {
@@ -172,6 +245,25 @@
             padding: 5px;
         }
 
+        /* No results */
+
+        .no-results {
+            display: none;
+            padding: 35px 15px;
+            text-align: center;
+            color: #888;
+            border: 1px dashed #ddd;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .no-results strong {
+            display: block;
+            color: #444;
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
         footer {
             text-align: center;
             padding: 25px 15px;
@@ -222,25 +314,61 @@
     <p>Projects by CodeHarbor1</p>
 </header>
 
+<!-- Main Directory QR Code -->
 <div class="directory-image">
-    <img src="QRCodes/Directory.png" alt="Directory QR Code">
+
+    <button
+        class="qr-toggle"
+        onclick="toggleQR('qr-directory', this)"
+        type="button"
+    >SHOW QR CODE</button>
+
+    <div class="qr-container" id="qr-directory">
+        <img src="QRCodes/Directory.png" alt="Directory QR Code">
+    </div>
+
 </div>
 
 <main>
 
-    <div class="links">
+    <!-- Search Bar -->
+    <div class="search-container">
+
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+
+            <input
+                type="search"
+                id="projectSearch"
+                placeholder="Search projects..."
+                autocomplete="off"
+                aria-label="Search projects"
+            >
+
+            <button
+                class="clear-search"
+                id="clearSearch"
+                type="button"
+                aria-label="Clear search"
+                onclick="clearSearch()"
+            >×</button>
+        </div>
+
+        <div class="search-info">
+            <span id="searchCount">All projects</span>
+            <span>Search by name or description</span>
+        </div>
+
+    </div>
+
+    <div class="links" id="projectList">
 
         <!-- Chooser -->
         <div class="card">
             <h2>🎯 Chooser</h2>
             <p>Spin a dial.</p>
-
             <a href="https://codeharbor1.github.io/Chooser">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-chooser', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-chooser', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-chooser">
                 <img src="QRCodes/Chooser.png" alt="Chooser QR Code">
             </div>
@@ -250,29 +378,19 @@
         <div class="card">
             <h2>🔄 NextTurn</h2>
             <p>Display whose turn it is.</p>
-
             <a href="https://codeharbor1.github.io/NextTurn">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-nextturn', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-nextturn', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-nextturn">
                 <img src="QRCodes/NextTurn.png" alt="NextTurn QR Code">
             </div>
         </div>
 
-               <!-- NextTurn -->
+        <!-- NextTurn Version 2 -->
         <div class="card">
-            <h2>🔄 NextTurn Version 2 </h2>
+            <h2>🔄 NextTurn Version 2</h2>
             <p>Display whose turn it is.</p>
-
             <a href="https://codeharbor1.github.io/NextTurn2">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-nextturn2', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-nextturn2', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-nextturn2">
                 <img src="QRCodes/NextTurn2.png" alt="NextTurn2 QR Code">
             </div>
@@ -282,13 +400,8 @@
         <div class="card">
             <h2>🎨 Canvas</h2>
             <p>Draw on a canvas.</p>
-
             <a href="https://codeharbor1.github.io/Canvas">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-canvas', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-canvas', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-canvas">
                 <img src="QRCodes/Canvas.png" alt="Canvas QR Code">
             </div>
@@ -298,13 +411,8 @@
         <div class="card">
             <h2>📝 WhiteBoard</h2>
             <p>Write on a WhiteBoard.</p>
-
             <a href="https://codeharbor1.github.io/WhiteBoard">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-whiteboard', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-whiteboard', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-whiteboard">
                 <img src="QRCodes/WhiteBoard.png" alt="WhiteBoard QR Code">
             </div>
@@ -314,13 +422,8 @@
         <div class="card">
             <h2>🎲 Roller</h2>
             <p>Roll some dice.</p>
-
             <a href="https://codeharbor1.github.io/Roller">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-roller', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-roller', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-roller">
                 <img src="QRCodes/Roller.png" alt="Roller QR Code">
             </div>
@@ -330,13 +433,8 @@
         <div class="card">
             <h2>🔊 Sounds</h2>
             <p>Generate Sound Effects.</p>
-
             <a href="https://codeharbor1.github.io/Sounds">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-sounds', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-sounds', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-sounds">
                 <img src="QRCodes/Sounds.png" alt="Sounds QR Code">
             </div>
@@ -346,13 +444,8 @@
         <div class="card">
             <h2>1️⃣2️⃣3️⃣ Number</h2>
             <p>Generate a Random Number.</p>
-
             <a href="https://codeharbor1.github.io/Number">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-number', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-number', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-number">
                 <img src="QRCodes/Number.png" alt="Number QR Code">
             </div>
@@ -363,13 +456,9 @@
             <h2>🔢 Counter</h2>
             <p>Customizable counter.</p>
             <a href="https://codeharbor1.github.io/Counter">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-counter', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-counter', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-counter">
-                <img src="QRCodes/Counter.png" alt="Number QR Code">
+                <img src="QRCodes/Counter.png" alt="Counter QR Code">
             </div>
         </div>
 
@@ -377,72 +466,52 @@
         <div class="card">
             <h2>🎯 JustOne</h2>
             <p>Choose a Random Word.</p>
-
             <a href="https://codeharbor1.github.io/JustOne/">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-justone', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-justone', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-justone">
                 <img src="QRCodes/JustOne.png" alt="JustOne QR Code">
             </div>
         </div>
-        
 
-        
+        <!-- Qwixx -->
         <div class="card">
             <h2>🎲 Qwixx</h2>
-            <p>Play Qwixx</p>
+            <p>Play Qwixx.</p>
             <a href="https://codeharbor1.github.io/Qwixx">OPEN PROJECT →</a>
-            <button class="qr-toggle" onclick="toggleQR('qr-Qwixx', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-Qwixx', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-Qwixx">
-                <img src="QRCodes/Qwixx.png" alt="Bingo QR Code">
+                <img src="QRCodes/Qwixx.png" alt="Qwixx QR Code">
             </div>
         </div>
 
+        <!-- Bingo -->
         <div class="card">
             <h2>🎲🎉💰 Bingo</h2>
-            <p>Bingo</p>
+            <p>Bingo.</p>
             <a href="https://codeharbor1.github.io/Bingo">OPEN PROJECT →</a>
-            <button class="qr-toggle" onclick="toggleQR('qr-Bingo', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-Bingo', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-Bingo">
                 <img src="QRCodes/Bingo.png" alt="Bingo QR Code">
             </div>
         </div>
 
-
+        <!-- Werewords -->
         <div class="card">
             <h2>🐺 Werewords</h2>
             <p>Play a Werewords game.</p>
             <a href="https://codeharbor1.github.io/Werewords">OPEN PROJECT →</a>
-            <button class="qr-toggle" onclick="toggleQR('qr-werewords', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-werewords', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-werewords">
-                <img src="QRCodes/Werewords.png" alt="SayAnything QR Code">
+                <img src="QRCodes/Werewords.png" alt="Werewords QR Code">
             </div>
         </div>
-
 
         <!-- Werewolf -->
         <div class="card">
             <h2>🐺 Werewolf</h2>
             <p>Play Werewolf, a Blood on The Clock Tower (social deduction) inspired game.</p>
-
             <a href="https://codeharbor1.github.io/Werewolf">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-werewolf', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-werewolf', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-werewolf">
                 <img src="QRCodes/Werewolf.png" alt="Werewolf QR Code">
             </div>
@@ -452,74 +521,62 @@
         <div class="card">
             <h2>🎉 SayAnything (NSFW)</h2>
             <p>Generate SayAnything questions.</p>
-
             <a href="https://codeharbor1.github.io/SayAnything">OPEN PROJECT →</a>
-
-            <button class="qr-toggle" onclick="toggleQR('qr-sayanything', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-sayanything', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-sayanything">
                 <img src="QRCodes/SayAnything.png" alt="SayAnything QR Code">
             </div>
         </div>
 
-
-          <div class="card">
+        <!-- Lucky 10 -->
+        <div class="card">
             <h2>Lucky 10</h2>
-            <p>How to play lucky 10.</p>
+            <p>How to play Lucky 10.</p>
             <a href="https://docs.google.com/document/d/1OiYys_luFVqVDUBDNMdcuQGFh4531UNodGDlPQ2c9ks/edit?usp=sharing">OPEN PROJECT →</a>
-            <button class="qr-toggle" onclick="toggleQR('qr-game1', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-game1', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-game1">
-                <img src="QRCodes/Game1.png" alt="SayAnything QR Code">
+                <img src="QRCodes/Game1.png" alt="Lucky 10 QR Code">
             </div>
         </div>
 
-               <div class="card">
+        <!-- Transit Map -->
+        <div class="card">
             <h2>🚌 Transit Map</h2>
-            <p>Transit Map</p>
+            <p>Transit Map.</p>
             <a href="https://codeharbor1.github.io/TransitMap/">OPEN PROJECT →</a>
-            <button class="qr-toggle" onclick="toggleQR('qr-transit', this)">
-                SHOW QR CODE
-            </button>
+            <button class="qr-toggle" onclick="toggleQR('qr-transit', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-transit">
-                <img src="QRCodes/Transit.png" alt="SayAnything QR Code">
+                <img src="QRCodes/Transit.png" alt="Transit Map QR Code">
             </div>
         </div>
-   
-   
-   
-   
-   
-   
+
+        <!-- Personal Finance -->
         <div class="card">
             <h2>💰 Personal Finance 101</h2>
             <p>A personal finance guide.</p>
             <a href="https://docs.google.com/document/d/1YA16m75gInJLFfO1unTiC3cCZXYxIhchQaP5Utg6ptk/edit?tab=t.nvqlq7iiw5mx">OPEN PROJECT →</a>
-            <button class="qr-toggle" onclick="toggleQR('qr-finance', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-finance', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-finance">
-                <img src="QRCodes/Finance.png" alt="SayAnything QR Code">
+                <img src="QRCodes/Finance.png" alt="Personal Finance QR Code">
             </div>
         </div>
 
+        <!-- Tax Forms -->
         <div class="card">
             <h2>💰 Tax Forms</h2>
-            <p>VITA / AARP Tax Forms</p>
+            <p>VITA / AARP Tax Forms.</p>
             <a href="https://codeharbor1.github.io/TaxForms/">OPEN PROJECT →</a>
-            <button class="qr-toggle" onclick="toggleQR('qr-TaxForms', this)">
-                SHOW QR CODE
-            </button>
-
+            <button class="qr-toggle" onclick="toggleQR('qr-TaxForms', this)">SHOW QR CODE</button>
             <div class="qr-container" id="qr-TaxForms">
-                <img src="QRCodes/TaxForms.png" alt="SayAnything QR Code">
+                <img src="QRCodes/TaxForms.png" alt="Tax Forms QR Code">
             </div>
         </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        <strong>No projects found</strong>
+        Try another search term.
     </div>
 
 </main>
@@ -529,6 +586,44 @@
 </footer>
 
 <script>
+    // Search projects by title or description
+    const searchInput = document.getElementById("projectSearch");
+    const clearButton = document.getElementById("clearSearch");
+    const projectCards = document.querySelectorAll(".card");
+    const searchCount = document.getElementById("searchCount");
+    const noResults = document.getElementById("noResults");
+
+    function searchProjects() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        projectCards.forEach(card => {
+            const searchableText = card.textContent.toLowerCase();
+            const matches = searchableText.includes(query);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) visibleCount++;
+        });
+
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+
+        searchCount.textContent = query
+            ? `${visibleCount} of ${projectCards.length} projects`
+            : `${projectCards.length} projects`;
+
+        clearButton.style.display = query ? "block" : "none";
+    }
+
+    function clearSearch() {
+        searchInput.value = "";
+        searchProjects();
+        searchInput.focus();
+    }
+
+    searchInput.addEventListener("input", searchProjects);
+
+    // QR code toggle (works for main Directory QR and project QR codes)
     function toggleQR(id, button) {
         const qr = document.getElementById(id);
 
@@ -540,6 +635,9 @@
             button.textContent = "HIDE QR CODE";
         }
     }
+
+    // Initial count
+    searchProjects();
 </script>
 
 </body>
